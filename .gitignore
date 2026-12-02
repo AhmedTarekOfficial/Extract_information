@@ -1,0 +1,41 @@
+# ---- Python ----
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# ---- Node / Frontend ----
+node_modules/
+dist/
+*.log
+
+# ---- Environment / secrets ----
+.env
+.env.*
+!.env.example
+
+# ---- Local database (create it with: python db/init_db.py) ----
+db/*.db
+db/*.sqlite*
+
+# ---- Books (copyrighted PDFs - add your own locally) ----
+src/agentic_system/knowledge/books/*
+!src/agentic_system/knowledge/books/.gitkeep
+
+# ---- Local backups / tool folders (not part of the project) ----
+temp/
+temp.zip
+sites/
+Dead-Sector-Luffy-backup-*/
+.freebuff/
+package-lock.json
+!src/ELSEWEDY-ELECTRIC-main/package-lock.json
+
+# ---- Editors / OS ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

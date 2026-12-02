@@ -1,0 +1,355 @@
+.user-signup-page {
+  background: #f8fafc;
+}
+
+.user-form-panel {
+  align-items: flex-start;
+  padding: 48px;
+  background: #f8fafc;
+}
+
+.user-signup-page .user-form-card {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 36px 38px 32px;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 18px 45px rgb(29 48 72 / 7%);
+}
+
+.user-eyebrow {
+  margin-bottom: 12px;
+  color: #dc2626;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  line-height: 18px;
+  text-align: center;
+}
+
+.user-form-title {
+  color: #1b2b42;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+  line-height: 40px;
+  text-align: center;
+}
+
+.user-form-description {
+  margin-top: 12px;
+  color: #6b7280;
+  font-size: 14px;
+  line-height: 22px;
+  text-align: center;
+}
+
+.user-form {
+  display: grid;
+  gap: 22px;
+  margin-top: 28px;
+}
+
+.user-field-grid {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 18px;
+}
+
+.user-field-full {
+  grid-column: 1 / -1;
+}
+
+.user-signup-page .auth-field > label {
+  color: #263445;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 19px;
+}
+
+.user-signup-page .auth-field input {
+  height: 48px;
+  border-color: #d7dce3;
+  border-radius: 8px;
+  color: #243447;
+  font-size: 14px;
+}
+
+.user-signup-page .auth-field input::placeholder {
+  color: #9ca3af;
+}
+
+.user-signup-page .auth-field input:focus {
+  border-color: #e3262c;
+  box-shadow: 0 0 0 3px rgb(227 38 44 / 9%);
+}
+
+.user-signup-page .password-input-wrapper input {
+  padding-right: 46px;
+}
+
+.user-signup-page .password-toggle {
+  right: 4px;
+  width: 36px;
+  height: 36px;
+}
+
+.user-signup-page .auth-field-error {
+  color: #c4322a;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.user-terms-wrapper {
+  display: grid;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.user-terms {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: #6b7280;
+  font-size: 13px;
+  line-height: 19px;
+}
+
+.user-terms input {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+  margin: 2px 0 0;
+  accent-color: #e3262c;
+}
+
+.user-terms input:focus-visible {
+  outline: 3px solid rgb(227 38 44 / 20%);
+  outline-offset: 3px;
+}
+
+.user-legal-link {
+  color: #dc2626;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.user-submit {
+  min-height: 50px;
+  margin-top: 0;
+  border-color: #e3262c;
+  background: #e3262c;
+  box-shadow: none;
+  font-size: 15px;
+}
+
+.user-submit:hover {
+  background: #c91f25;
+}
+
+.user-signin-link {
+  margin-top: 20px;
+  color: #6b7280;
+  font-size: 13px;
+  line-height: 20px;
+  text-align: center;
+}
+
+.user-signin-link a {
+  color: #dc2626;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.user-signin-link a:hover {
+  text-decoration: underline;
+}
+
+.user-signin-link a:focus-visible {
+  outline: 3px solid rgb(227 38 44 / 22%);
+  outline-offset: 3px;
+}
+
+@media (min-width: 861px) {
+  .user-signup-page .login-visual-panel {
+    padding: 48px;
+  }
+
+  .user-signup-page .login-brand-mark {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+  }
+
+  .user-signup-page .login-brand-mark svg {
+    width: 27px;
+    height: 27px;
+  }
+
+  .user-signup-page .login-brand-name {
+    font-size: 32px;
+  }
+
+  .user-signup-page .login-brand-tagline {
+    margin-top: 20px;
+    font-size: 20px;
+    line-height: 24px;
+  }
+
+  .user-signup-page .login-visual-content {
+    margin-top: 62px;
+  }
+
+  .user-signup-page .login-visual-content h1 {
+    font-size: 56px;
+    line-height: 1.1;
+  }
+
+  .user-signup-page .login-visual-description {
+    margin-top: 28px;
+    font-size: 20px;
+    line-height: 30px;
+  }
+
+  .user-signup-page .login-transformer {
+    width: 520px;
+    height: 350px;
+    margin-top: 72px;
+    border-radius: 20px;
+    aspect-ratio: auto;
+  }
+
+  .user-signup-page .login-capabilities {
+    margin-top: 64px;
+  }
+
+  .user-signup-page .login-capabilities > h2 {
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .user-signup-page .login-capability-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .user-signup-page .login-capability-card {
+    height: 48px;
+    gap: 12px;
+    padding: 9px 16px;
+    border-radius: 10px;
+  }
+
+  .user-signup-page .login-capability-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+  }
+
+  .user-signup-page .login-capability-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .user-signup-page .login-capability-card h3 {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 20px;
+  }
+}
+
+@media (min-width: 861px) and (max-width: 1200px) {
+  .user-signup-page .login-visual-panel {
+    padding: 36px;
+  }
+
+  .user-signup-page .login-visual-content h1 {
+    font-size: 48px;
+  }
+
+  .user-signup-page .login-visual-description {
+    font-size: 18px;
+    line-height: 28px;
+  }
+
+  .user-signup-page .login-transformer {
+    width: 440px;
+    height: 300px;
+  }
+
+  .user-form-panel {
+    padding: 32px;
+  }
+
+  .user-signup-page .user-form-card {
+    padding: 34px 32px 30px;
+  }
+}
+
+@media (max-width: 860px) {
+  .user-form-panel {
+    align-items: center;
+    padding: 28px 20px 40px;
+  }
+
+  .user-signup-page .user-form-card {
+    max-width: 640px;
+  }
+
+  .user-signup-page .login-transformer {
+    height: 300px;
+  }
+
+  .user-signup-page .login-capability-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .user-signup-page .login-capability-card {
+    height: auto;
+    min-height: 48px;
+  }
+}
+
+@media (max-width: 600px) {
+  .user-field-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .user-field-full {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 540px) {
+  .user-form-panel {
+    padding: 20px 12px 32px;
+  }
+
+  .user-signup-page .user-form-card {
+    padding: 30px 22px 28px;
+    border-radius: 16px;
+  }
+
+  .user-form-title {
+    font-size: 29px;
+    line-height: 36px;
+  }
+
+  .user-form-description {
+    font-size: 13px;
+    line-height: 21px;
+  }
+
+  .user-form {
+    gap: 20px;
+    margin-top: 24px;
+  }
+
+  .user-signup-page .login-transformer {
+    height: 240px;
+  }
+}
