@@ -16,7 +16,7 @@ from src.routes.employee_routes import EmployeeRoutes, JobRoutes, ManagerRoutes
 from src.routes.client_routes import ClientRoutes
 from src.routes.account_routes import AccountRoutes, UserRoutes
 from src.routes.auth_routes import AuthRoutes
-from src.routes import fileroute
+from src.routes import embedding_routes, fileroute
 
 app = FastAPI(
     title="VoltSpec API",
@@ -53,6 +53,7 @@ ROUTERS = [
     UserRoutes.router,
     AccountRoutes.router,
     AuthRoutes.router,
+    embedding_routes.router,
     fileroute.accept_files
 ]
 

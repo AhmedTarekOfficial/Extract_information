@@ -1,0 +1,9 @@
+{
+  "query": "What is the primary voltage?",
+  "include_vectors": false,
+  "chunks": [
+    {"text": "Cooling method is ONAN.", "metadata": {"source": "demo.pdf", "page": 1}},
+    {"text": "Primary voltage is 11 kV.", "metadata": {"source": "demo.pdf", "page": 2}},
+    {"text": "Rated power is 1000 kVA.", "metadata": {"source": "demo.pdf", "page": 3}}
+  ]
+}
