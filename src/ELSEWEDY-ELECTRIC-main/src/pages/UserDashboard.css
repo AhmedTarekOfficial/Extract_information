@@ -7,6 +7,7 @@
   --dashboard-spark-green: #10b981;
   display: grid;
   gap: 26px;
+  transform-style: preserve-3d;
 }
 
 .dashboard-overview-heading {
@@ -23,6 +24,7 @@
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 14px;
+  perspective: 1200px;
 }
 
 .dashboard-stat-card {
@@ -31,10 +33,11 @@
   min-height: 148px;
   overflow: hidden;
   padding: 17px 16px 14px;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
-  background: #ffffff;
-  box-shadow: 0 4px 14px rgb(15 23 42 / 3%);
+  border: 1px solid rgba(96, 175, 255, 0.18);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
+  transform-style: preserve-3d;
 }
 
 .dashboard-stat-top {
@@ -46,11 +49,18 @@
 
 .dashboard-stat-icon {
   display: grid;
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   flex: 0 0 auto;
   place-items: center;
-  border-radius: 7px;
+  border-radius: 10px;
+  transform: translateZ(16px);
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.dashboard-stat-card:hover .dashboard-stat-icon {
+  transform: translateZ(28px) scale(1.08);
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12);
 }
 
 .dashboard-stat-icon.is-blue {
@@ -151,10 +161,11 @@
 
 .dashboard-panel {
   min-width: 0;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
-  background: #ffffff;
-  box-shadow: 0 4px 14px rgb(15 23 42 / 3%);
+  border: 1px solid rgba(96, 175, 255, 0.18);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
+  transform-style: preserve-3d;
 }
 
 .dashboard-panel-heading {
@@ -252,6 +263,19 @@
 .dashboard-status-legend-item {
   display: grid;
   gap: 7px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.dashboard-status-legend-item:hover {
+  background: rgba(41, 182, 209, 0.08);
+  border-color: rgba(41, 182, 209, 0.22);
+  transform: translateX(4px) translateZ(8px);
 }
 
 .dashboard-status-legend-label {
@@ -545,19 +569,28 @@
 
 .dashboard-project-action {
   display: grid;
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   place-items: center;
-  border: 0;
-  border-radius: 6px;
+  border: 1px solid transparent;
+  border-radius: 10px;
   background: transparent;
   color: #94a3b8;
   cursor: pointer;
+  transition:
+    transform 180ms ease,
+    background 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
 }
 
 .dashboard-project-action:hover {
-  background: #f1f5f9;
-  color: #2563eb;
+  background: rgba(41, 182, 209, 0.14);
+  border-color: rgba(41, 182, 209, 0.35);
+  color: #29b6d1;
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 8px 18px rgba(41, 182, 209, 0.2);
 }
 
 .dashboard-project-detail-row td {

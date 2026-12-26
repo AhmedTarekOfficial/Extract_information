@@ -221,6 +221,7 @@ function UserSettings() {
         </aside>
 
         <div className="settings-main-column">
+          <div key={activeSection} className="settings-section-stage">
           {activeSection === "profile" ? (
             <>
               <section className="settings-card settings-profile-card" aria-labelledby="profile-picture-title">
@@ -433,6 +434,7 @@ function UserSettings() {
               </div>
             </section>
           )}
+          </div>
         </div>
       </div>
     </div>

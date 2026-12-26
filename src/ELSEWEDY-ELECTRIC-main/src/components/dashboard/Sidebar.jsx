@@ -1,3 +1,4 @@
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate, useOutletContext } from "react-router-dom";
 import { clearDemoSession } from "../../services/demoAuth";
 import { getUserDisplayName, getUserInitials } from "../../utils/user";
@@ -9,6 +10,10 @@ function Sidebar({ user, open, onClose }) {
   const { projects } = useOutletContext() || {};
   const routeProjectId = location.pathname.match(/^\/user\/projects\/([^/]+)/)?.[1];
   const activeProjectId = routeProjectId || projects?.[0]?.id || "TR-2026-045";
+  const navRef = useRef(null);
+  const linkRefs = useRef({});
+  const [indicator, setIndicator] = useState({ top: 0, height: 0, ready: false });
+
   const navigation = [
     { to: "/user-dashboard", label: "Overview", icon: "overview", end: true },
     { to: "/user/projects", label: "My Projects", icon: "folder" },
@@ -20,6 +25,53 @@ function Sidebar({ user, open, onClose }) {
     { to: "/user/ai-assistant", label: "AI Assistant", icon: "sparkles" },
   ];
 
+  const isItemActive = (item, isActive) => {
+    const isProjectRoute = location.pathname.includes("/requirements");
+    return item.label === "My Projects" ? isActive && !isProjectRoute : isActive;
+  };
+
+  const updateIndicator = () => {
+    const activeKey = navigation.find((item) => {
+      if (item.label === "My Projects") {
+        return (
+          location.pathname.startsWith("/user/projects") &&
+          !location.pathname.includes("/requirements")
+        );
+      }
+      if (item.label === "Requirements") {
+        return location.pathname.includes("/requirements");
+      }
+      if (item.label === "Overview") {
+        return location.pathname === "/user-dashboard";
+      }
+      return location.pathname.startsWith(item.to);
+    })?.to;
+
+    const activeEl = activeKey ? linkRefs.current[activeKey] : null;
+    const navEl = navRef.current;
+    if (!activeEl || !navEl) {
+      setIndicator((current) => ({ ...current, ready: false }));
+      return;
+    }
+
+    const navRect = navEl.getBoundingClientRect();
+    const linkRect = activeEl.getBoundingClientRect();
+    setIndicator({
+      top: linkRect.top - navRect.top + navEl.scrollTop,
+      height: linkRect.height,
+      ready: true,
+    });
+  };
+
+  useLayoutEffect(() => {
+    updateIndicator();
+  }, [location.pathname, open, activeProjectId]);
+
+  useEffect(() => {
+    window.addEventListener("resize", updateIndicator);
+    return () => window.removeEventListener("resize", updateIndicator);
+  }, [location.pathname, activeProjectId]);
+
   const handleLogout = () => {
     clearDemoSession();
     onClose?.();
@@ -28,6 +80,8 @@ function Sidebar({ user, open, onClose }) {
 
   return (
     <aside className={`dashboard-sidebar${open ? " is-open" : ""}`}>
+      <div className="dashboard-sidebar-glow" aria-hidden="true" />
+
       <div className="dashboard-sidebar-brand">
         <Link to="/user-dashboard" className="dashboard-brand-link" onClick={onClose}>
           <span className="dashboard-brand-mark" aria-hidden="true">
@@ -61,21 +115,32 @@ function Sidebar({ user, open, onClose }) {
         New Analysis
       </Link>
 
-      <nav className="dashboard-nav" aria-label="Dashboard navigation">
+      <nav className="dashboard-nav" aria-label="Dashboard navigation" ref={navRef}>
+        <span
+          className={`dashboard-nav-indicator${indicator.ready ? " is-ready" : ""}`}
+          style={{
+            transform: `translate3d(0, ${indicator.top}px, 0)`,
+            height: `${indicator.height || 44}px`,
+          }}
+          aria-hidden="true"
+        />
+
         {navigation.map((item) => (
           <NavLink
             key={item.to}
             to={item.to}
             end={item.end}
             onClick={onClose}
-            className={({ isActive }) => {
-              const isProjectRoute = location.pathname.includes("/requirements");
-              const active =
-                item.label === "My Projects" ? isActive && !isProjectRoute : isActive;
-              return `dashboard-nav-link${active ? " is-active" : ""}`;
+            ref={(node) => {
+              if (node) linkRefs.current[item.to] = node;
             }}
+            className={({ isActive }) =>
+              `dashboard-nav-link${isItemActive(item, isActive) ? " is-active" : ""}`
+            }
           >
-            <DashboardIcon name={item.icon} size={19} />
+            <span className="dashboard-nav-icon">
+              <DashboardIcon name={item.icon} size={19} />
+            </span>
             <span>{item.label}</span>
             {item.label === "AI Assistant" && <span className="dashboard-ai-badge">AI</span>}
           </NavLink>
@@ -87,14 +152,16 @@ function Sidebar({ user, open, onClose }) {
           to="/user-dashboard/settings"
           onClick={onClose}
           className={({ isActive }) =>
-            `dashboard-nav-link${isActive ? " is-active" : ""}`
+            `dashboard-nav-link dashboard-nav-link--settings${isActive ? " is-active" : ""}`
           }
         >
-          <DashboardIcon name="settings" size={19} />
+          <span className="dashboard-nav-icon">
+            <DashboardIcon name="settings" size={19} />
+          </span>
           <span>Settings</span>
         </NavLink>
 
-        <div className="dashboard-sidebar-user">
+        <div className="dashboard-sidebar-user fly-3d-card">
           <span className="dashboard-avatar">{getUserInitials(user)}</span>
           <span className="dashboard-sidebar-user-copy">
             <strong>{getUserDisplayName(user)}</strong>

@@ -1,0 +1,570 @@
+{
+  "generated_at": "2026-12-24 14:59:15 UTC",
+  "collection_name": "fundamentals",
+  "collection_stats": {
+    "collection": "fundamentals",
+    "persist_dir": "/home/ahmed/Desktop/project/Extracted_information/src/agentic_system/knowledge/Retrival/chroma_db",
+    "embedding_model": "intfloat/multilingual-e5-base",
+    "total_records": 3705,
+    "chunks_with_equations": 1124,
+    "chunks_with_tables": 31,
+    "by_book": {
+      "Transformer Engineering: Design, Technology, and Diagnostics (2nd Edition)": 1125,
+      "University Physics Volume 2": 928,
+      "Lessons In Electric Circuits, Volume II – AC": 703,
+      "MIT 6.061 Introduction to Electric Power Systems": 364,
+      "MIT 6.685 Electric Machines": 325,
+      "Fundamentals of Electrical Engineering I": 260
+    },
+    "by_topic": {
+      "electromagnetic_principles": 828,
+      "electric_machines_fundamentals": 555,
+      "ac_circuit_fundamentals": 550,
+      "transformer_insulation_and_cooling": 238,
+      "power_systems_fundamentals": 215,
+      "transformer_losses_and_efficiency": 209,
+      "transformer_impedance_and_short_circuit": 118,
+      "transformer_fundamentals": 112,
+      "transformer_construction": 105,
+      "transformer_surges_and_transients": 87,
+      "transformer_diagnostics_and_testing": 75,
+      "current_and_resistance": 71,
+      "transformer_types": 57,
+      "transformer_equivalent_circuits": 52,
+      "direct_current_circuits": 49,
+      "magnetic_forces_and_fields": 47,
+      "analog_signal_processing": 37,
+      "sources_of_magnetic_fields": 34,
+      "signals_and_systems": 33,
+      "transformer_vector_groups": 29,
+      "transformer_components": 26,
+      "electric_charges_and_fields": 24,
+      "electromagnetic_waves": 23,
+      "electromagnetic_fields_in_transformers_theory_and_computatio": 18,
+      "introduction": 16,
+      "ac_metering_circuits": 13,
+      "review_of_network_theory": 13,
+      "frequency_domain": 13,
+      "filters": 10,
+      "structural_design": 8,
+      "alternating_current_circuits": 8,
+      "transformers": 7,
+      "basic_ac_theory": 5,
+      "mixed_frequency_ac_signals": 5,
+      "design_synthesis_and_optimization": 5,
+      "ac_motors": 4,
+      "transformer_system_interactions_and_modeling": 3,
+      "recent_trends_in_transformer_technology": 2,
+      "short_circuit_stresses_and_strength": 1
+    },
+    "by_content_type": {
+      "theoretical_explanation": 1734,
+      "mathematical_equation": 1027,
+      "numerical_example": 495,
+      "technical_specification": 173,
+      "component_description": 112,
+      "comparison": 111,
+      "testing_procedure": 34,
+      "operational_principle": 19
+    }
+  },
+  "books": [
+    {
+      "book_title": "Transformer Engineering: Design, Technology, and Diagnostics (2nd Edition)",
+      "author": "S. V. Kulkarni and S. A. Khaparde",
+      "source_file": "transformer-engineering-design-technology-and-diagnostics-2nd-edition-by-s-v-kulkarni-and-s-a-khaparde.pdf",
+      "license_status": "Copyrighted Reference (CRC Press / Taylor & Francis) — user-supplied local reference, NOT Open Source",
+      "total_pages": 742,
+      "processed_pages": 720,
+      "excluded_pages_count": 22,
+      "excluded_notes": [
+        "Pages 1-21 skipped: Front Cover, Copyright, Table of Contents, Prefaces, Acknowledgments.",
+        "Page 742 skipped: Back Cover."
+      ],
+      "extracted_sections": 336,
+      "generated_chunks": 1125,
+      "embeddings_stored": 1125,
+      "skipped_existing_embeddings": 0,
+      "tables_extracted": 10,
+      "ocr_pages": [],
+      "missing_pages": [
+        155,
+        319,
+        369,
+        413,
+        491,
+        631,
+        725
+      ],
+      "extraction_issues": [
+        "Page 155: <25 alphanumeric chars (11 chars); OCR skipped: tesseract/pdftoppm not installed in environment",
+        "Page 319: <25 alphanumeric chars (11 chars); OCR skipped: tesseract/pdftoppm not installed in environment",
+        "Page 369: <25 alphanumeric chars (11 chars); OCR skipped: tesseract/pdftoppm not installed in environment",
+        "Page 413: <25 alphanumeric chars (11 chars); OCR skipped: tesseract/pdftoppm not installed in environment",
+        "Page 491: <25 alphanumeric chars (12 chars); OCR skipped: tesseract/pdftoppm not installed in environment",
+        "Page 631: <25 alphanumeric chars (12 chars); OCR skipped: tesseract/pdftoppm not installed in environment",
+        "Page 725: <25 alphanumeric chars (12 chars); OCR skipped: tesseract/pdftoppm not installed in environment"
+      ],
+      "metadata_validation": {
+        "passed": true,
+        "total_chunks": 1125,
+        "duplicate_ids": 0,
+        "duplicate_contents": 0,
+        "empty_or_short_chunks": 0,
+        "invalid_page_ranges": 0,
+        "missing_required_fields": 0,
+        "unique_topics": 19,
+        "unique_subtopics": 39,
+        "unique_content_types": 8,
+        "equations_detected": 174,
+        "equations_with_context": 103,
+        "tables_detected": 10,
+        "tables_with_headers": 10,
+        "notes": [
+          "All metadata, source citation, deduplication, and integrity checks PASSED.",
+          "QA post-filter removed 116 bibliography/reference-list chunks to improve retrieval precision."
+        ]
+      },
+      "ingestion_status": "INGESTED_WITH_EXTRACTION_NOTES",
+      "duration_seconds": 562.45,
+      "topic_distribution": {
+        "transformer_losses_and_efficiency": 222,
+        "transformer_insulation_and_cooling": 206,
+        "electromagnetic_principles": 149,
+        "transformer_construction": 99,
+        "transformer_impedance_and_short_circuit": 90,
+        "ac_circuit_fundamentals": 81,
+        "transformer_surges_and_transients": 79,
+        "transformer_diagnostics_and_testing": 75,
+        "transformer_types": 51,
+        "transformer_fundamentals": 43,
+        "transformer_equivalent_circuits": 34,
+        "transformer_components": 30,
+        "transformer_vector_groups": 29,
+        "power_systems_fundamentals": 21,
+        "electromagnetic_fields_in_transformers_theory_and_computatio": 18,
+        "structural_design": 8,
+        "transformer_system_interactions_and_modeling": 3,
+        "recent_trends_in_transformer_technology": 2,
+        "short_circuit_stresses_and_strength": 1
+      },
+      "content_type_distribution": {
+        "theoretical_explanation": 738,
+        "mathematical_equation": 148,
+        "component_description": 98,
+        "technical_specification": 82,
+        "numerical_example": 73,
+        "comparison": 64,
+        "testing_procedure": 36,
+        "operational_principle": 2
+      }
+    },
+    {
+      "book_title": "Lessons In Electric Circuits, Volume II – AC",
+      "author": "Tony R. Kuphaldt",
+      "source_file": "Lessons_in_Electric_Circuits_Vol_II_AC_Kuphaldt.pdf",
+      "license_status": "Open Educational Resource (Design Science License / CC BY)",
+      "total_pages": 574,
+      "processed_pages": 540,
+      "excluded_pages_count": 34,
+      "excluded_notes": [
+        "Pages 1-9 skipped: Cover and Table of Contents.",
+        "Pages 550-574 skipped: About This Book, Contributor List, License text, and Index."
+      ],
+      "extracted_sections": 172,
+      "generated_chunks": 703,
+      "embeddings_stored": 703,
+      "skipped_existing_embeddings": 0,
+      "tables_extracted": 7,
+      "ocr_pages": [],
+      "missing_pages": [
+        65,
+        297,
+        381
+      ],
+      "extraction_issues": [
+        "Page 65: <25 alphanumeric chars (24 chars); OCR skipped: tesseract/pdftoppm not installed in environment",
+        "Page 297: <25 alphanumeric chars (23 chars); OCR skipped: tesseract/pdftoppm not installed in environment",
+        "Page 381: <25 alphanumeric chars (23 chars); OCR skipped: tesseract/pdftoppm not installed in environment"
+      ],
+      "metadata_validation": {
+        "passed": true,
+        "total_chunks": 703,
+        "duplicate_ids": 0,
+        "duplicate_contents": 0,
+        "empty_or_short_chunks": 0,
+        "invalid_page_ranges": 0,
+        "missing_required_fields": 0,
+        "unique_topics": 18,
+        "unique_subtopics": 45,
+        "unique_content_types": 7,
+        "equations_detected": 284,
+        "equations_with_context": 200,
+        "tables_detected": 7,
+        "tables_with_headers": 7,
+        "notes": [
+          "All metadata, source citation, deduplication, and integrity checks PASSED.",
+          "QA post-filter removed 3 bibliography/reference-list chunks to improve retrieval precision."
+        ]
+      },
+      "ingestion_status": "INGESTED_WITH_EXTRACTION_NOTES",
+      "duration_seconds": 319.82,
+      "topic_distribution": {
+        "ac_circuit_fundamentals": 236,
+        "power_systems_fundamentals": 123,
+        "electric_machines_fundamentals": 111,
+        "electromagnetic_principles": 78,
+        "transformer_insulation_and_cooling": 40,
+        "transformer_fundamentals": 32,
+        "transformer_types": 16,
+        "ac_metering_circuits": 14,
+        "transformer_losses_and_efficiency": 10,
+        "filters": 10,
+        "transformers": 8,
+        "transformer_surges_and_transients": 7,
+        "basic_ac_theory": 5,
+        "mixed_frequency_ac_signals": 5,
+        "transformer_construction": 5,
+        "ac_motors": 4,
+        "transformer_diagnostics_and_testing": 1,
+        "transformer_vector_groups": 1
+      },
+      "content_type_distribution": {
+        "theoretical_explanation": 375,
+        "mathematical_equation": 272,
+        "technical_specification": 23,
+        "comparison": 18,
+        "numerical_example": 9,
+        "component_description": 6,
+        "operational_principle": 3
+      }
+    },
+    {
+      "book_title": "MIT 6.061 Introduction to Electric Power Systems",
+      "author": "James L. Kirtley Jr.",
+      "source_file": "MIT_6_061_Introduction_to_Electric_Power_Systems_Kirtley.pdf",
+      "license_status": "MIT OpenCourseWare (CC BY-NC-SA)",
+      "total_pages": 250,
+      "processed_pages": 249,
+      "excluded_pages_count": 1,
+      "excluded_notes": [
+        "Page 1 skipped: Cover page.",
+        "Note: Source MIT OCW compilation jumps directly from Chapter 6 to Chapter 8."
+      ],
+      "extracted_sections": 199,
+      "generated_chunks": 364,
+      "embeddings_stored": 364,
+      "skipped_existing_embeddings": 0,
+      "tables_extracted": 4,
+      "ocr_pages": [],
+      "missing_pages": [],
+      "extraction_issues": [
+        "Page 23: detected 29 undecodable glyph characters (U+FFFD); preserved extracted text verbatim without guessing.",
+        "Page 32: detected 23 undecodable glyph characters (U+FFFD); preserved extracted text verbatim without guessing.",
+        "Page 50: detected 37 undecodable glyph characters (U+FFFD); preserved extracted text verbatim without guessing.",
+        "Page 107: detected 52 undecodable glyph characters (U+FFFD); preserved extracted text verbatim without guessing.",
+        "Page 112: detected 51 undecodable glyph characters (U+FFFD); preserved extracted text verbatim without guessing.",
+        "Page 113: detected 61 undecodable glyph characters (U+FFFD); preserved extracted text verbatim without guessing.",
+        "Page 224: detected 44 undecodable glyph characters (U+FFFD); preserved extracted text verbatim without guessing.",
+        "Page 249: detected 38 undecodable glyph characters (U+FFFD); preserved extracted text verbatim without guessing."
+      ],
+      "metadata_validation": {
+        "passed": true,
+        "total_chunks": 364,
+        "duplicate_ids": 0,
+        "duplicate_contents": 0,
+        "empty_or_short_chunks": 0,
+        "invalid_page_ranges": 0,
+        "missing_required_fields": 0,
+        "unique_topics": 11,
+        "unique_subtopics": 21,
+        "unique_content_types": 6,
+        "equations_detected": 270,
+        "equations_with_context": 122,
+        "tables_detected": 4,
+        "tables_with_headers": 4,
+        "notes": [
+          "All metadata, source citation, deduplication, and integrity checks PASSED.",
+          "QA post-filter removed 1 bibliography/reference-list chunks to improve retrieval precision."
+        ]
+      },
+      "ingestion_status": "INGESTED_WITH_EXTRACTION_NOTES",
+      "duration_seconds": 138.82,
+      "topic_distribution": {
+        "electric_machines_fundamentals": 175,
+        "power_systems_fundamentals": 58,
+        "electromagnetic_principles": 34,
+        "ac_circuit_fundamentals": 31,
+        "transformer_impedance_and_short_circuit": 25,
+        "review_of_network_theory": 14,
+        "transformer_fundamentals": 11,
+        "transformer_construction": 10,
+        "transformer_losses_and_efficiency": 4,
+        "transformer_vector_groups": 2,
+        "transformer_equivalent_circuits": 1
+      },
+      "content_type_distribution": {
+        "mathematical_equation": 255,
+        "theoretical_explanation": 81,
+        "technical_specification": 13,
+        "comparison": 8,
+        "numerical_example": 6,
+        "component_description": 2
+      }
+    },
+    {
+      "book_title": "MIT 6.685 Electric Machines",
+      "author": "James L. Kirtley Jr.",
+      "source_file": "MIT_6_685_Electric_Machines_Kirtley.pdf",
+      "license_status": "MIT OpenCourseWare (CC BY-NC-SA)",
+      "total_pages": 219,
+      "processed_pages": 219,
+      "excluded_pages_count": 0,
+      "excluded_notes": [],
+      "extracted_sections": 157,
+      "generated_chunks": 325,
+      "embeddings_stored": 325,
+      "skipped_existing_embeddings": 0,
+      "tables_extracted": 4,
+      "ocr_pages": [],
+      "missing_pages": [],
+      "extraction_issues": [],
+      "metadata_validation": {
+        "passed": true,
+        "total_chunks": 325,
+        "duplicate_ids": 0,
+        "duplicate_contents": 0,
+        "empty_or_short_chunks": 0,
+        "invalid_page_ranges": 0,
+        "missing_required_fields": 0,
+        "unique_topics": 12,
+        "unique_subtopics": 17,
+        "unique_content_types": 6,
+        "equations_detected": 240,
+        "equations_with_context": 119,
+        "tables_detected": 4,
+        "tables_with_headers": 4,
+        "notes": [
+          "All metadata, source citation, deduplication, and integrity checks PASSED."
+        ]
+      },
+      "ingestion_status": "SUCCESS",
+      "duration_seconds": 113.61,
+      "topic_distribution": {
+        "electric_machines_fundamentals": 248,
+        "electromagnetic_principles": 36,
+        "ac_circuit_fundamentals": 14,
+        "transformer_impedance_and_short_circuit": 10,
+        "design_synthesis_and_optimization": 5,
+        "transformer_surges_and_transients": 4,
+        "transformer_losses_and_efficiency": 2,
+        "power_systems_fundamentals": 2,
+        "transformer_diagnostics_and_testing": 1,
+        "transformer_construction": 1,
+        "transformer_insulation_and_cooling": 1,
+        "transformer_equivalent_circuits": 1
+      },
+      "content_type_distribution": {
+        "mathematical_equation": 238,
+        "theoretical_explanation": 70,
+        "technical_specification": 11,
+        "numerical_example": 3,
+        "component_description": 2,
+        "comparison": 1
+      }
+    },
+    {
+      "book_title": "University Physics Volume 2",
+      "author": "Samuel J. Ling, Jeff Sanny, and William Moebs (OpenStax)",
+      "source_file": "University_Physics_Volume_2_OpenStax.pdf",
+      "license_status": "OpenStax Open Educational Resource (CC BY 4.0)",
+      "total_pages": 781,
+      "processed_pages": 530,
+      "excluded_pages_count": 251,
+      "excluded_notes": [
+        "Pages 1-16 skipped: Cover, Contents, and Preface.",
+        "Pages 17-180 skipped: Chapters 1-4 (Thermodynamics — out of electrical/transformer scope).",
+        "Pages 711-781 skipped: Appendices, Answer Key, and Index."
+      ],
+      "extracted_sections": 377,
+      "generated_chunks": 928,
+      "embeddings_stored": 928,
+      "skipped_existing_embeddings": 0,
+      "tables_extracted": 2,
+      "ocr_pages": [],
+      "missing_pages": [],
+      "extraction_issues": [],
+      "metadata_validation": {
+        "passed": true,
+        "total_chunks": 928,
+        "duplicate_ids": 0,
+        "duplicate_contents": 0,
+        "empty_or_short_chunks": 0,
+        "invalid_page_ranges": 0,
+        "missing_required_fields": 0,
+        "unique_topics": 17,
+        "unique_subtopics": 59,
+        "unique_content_types": 7,
+        "equations_detected": 17,
+        "equations_with_context": 8,
+        "tables_detected": 2,
+        "tables_with_headers": 2,
+        "notes": [
+          "All metadata, source citation, deduplication, and integrity checks PASSED."
+        ]
+      },
+      "ingestion_status": "SUCCESS",
+      "duration_seconds": 278.99,
+      "topic_distribution": {
+        "electromagnetic_principles": 525,
+        "current_and_resistance": 71,
+        "ac_circuit_fundamentals": 59,
+        "direct_current_circuits": 49,
+        "magnetic_forces_and_fields": 47,
+        "sources_of_magnetic_fields": 34,
+        "transformer_fundamentals": 27,
+        "electric_charges_and_fields": 24,
+        "electromagnetic_waves": 23,
+        "electric_machines_fundamentals": 22,
+        "transformer_insulation_and_cooling": 13,
+        "power_systems_fundamentals": 11,
+        "alternating_current_circuits": 8,
+        "transformer_diagnostics_and_testing": 6,
+        "transformer_surges_and_transients": 5,
+        "transformer_losses_and_efficiency": 2,
+        "transformer_equivalent_circuits": 2
+      },
+      "content_type_distribution": {
+        "theoretical_explanation": 502,
+        "numerical_example": 336,
+        "technical_specification": 41,
+        "comparison": 19,
+        "operational_principle": 14,
+        "component_description": 8,
+        "mathematical_equation": 8
+      }
+    },
+    {
+      "book_title": "Fundamentals of Electrical Engineering I",
+      "author": "Don H. Johnson",
+      "source_file": "Fundamentals_of_Electrical_Engineering_I_Johnson.pdf",
+      "license_status": "Creative Commons Attribution License (CC BY 1.0, OpenStax-CNX)",
+      "total_pages": 334,
+      "processed_pages": 168,
+      "excluded_pages_count": 166,
+      "excluded_notes": [
+        "Pages 1-8 skipped: Title pages, License notice, and Table of Contents.",
+        "Pages 177-334 skipped: Chapters 5-6 (Digital Signal Processing & Information Communication — out of transformer/power scope) and Index."
+      ],
+      "extracted_sections": 87,
+      "generated_chunks": 260,
+      "embeddings_stored": 260,
+      "skipped_existing_embeddings": 0,
+      "tables_extracted": 3,
+      "ocr_pages": [],
+      "missing_pages": [],
+      "extraction_issues": [],
+      "metadata_validation": {
+        "passed": true,
+        "total_chunks": 260,
+        "duplicate_ids": 0,
+        "duplicate_contents": 0,
+        "empty_or_short_chunks": 0,
+        "invalid_page_ranges": 0,
+        "missing_required_fields": 0,
+        "unique_topics": 11,
+        "unique_subtopics": 33,
+        "unique_content_types": 5,
+        "equations_detected": 141,
+        "equations_with_context": 45,
+        "tables_detected": 4,
+        "tables_with_headers": 4,
+        "notes": [
+          "All metadata, source citation, deduplication, and integrity checks PASSED."
+        ]
+      },
+      "ingestion_status": "SUCCESS",
+      "duration_seconds": 90.56,
+      "topic_distribution": {
+        "ac_circuit_fundamentals": 133,
+        "analog_signal_processing": 37,
+        "signals_and_systems": 33,
+        "introduction": 16,
+        "transformer_equivalent_circuits": 14,
+        "frequency_domain": 13,
+        "electromagnetic_principles": 10,
+        "transformer_fundamentals": 1,
+        "power_systems_fundamentals": 1,
+        "transformer_insulation_and_cooling": 1,
+        "transformer_surges_and_transients": 1
+      },
+      "content_type_distribution": {
+        "mathematical_equation": 108,
+        "theoretical_explanation": 78,
+        "numerical_example": 69,
+        "technical_specification": 4,
+        "comparison": 1
+      }
+    }
+  ],
+  "retrieval_smoke_tests": [
+    {
+      "test_name": "EMF Equation (English + Metadata Filter)",
+      "query": "transformer induced EMF equation 4.44 frequency turns magnetic flux",
+      "filter": {
+        "content_type": "mathematical_equation"
+      },
+      "hits_returned": 3,
+      "top_score": 0.8748,
+      "top_source": "Transformer Engineering: Design, Technology, and Diagnostics (2nd Edition) | Appendix A: Sample Design | p.705-705",
+      "top_classification": "topic=transformer_fundamentals, subtopic=emf_equation, type=mathematical_equation",
+      "snippet": "[Appendix A: Sample Design > A.2 Core Design]  Let us choose Bmp = 1.7 T. EMF equation for transformer is V = 4.44 × Imp × f × N = 4.44 × (Bmp × Ac) × 50 × N This equation has been derived in Chapter 1. N denotes the number of turns. The voltage per turn (V/N)..."
+    },
+    {
+      "test_name": "Transformer Core Construction (Arabic Semantic Query)",
+      "query": "تركيب القلب الحديدي للمحول الكهربائي وشرائح الصلب السليكوني لتقليل التيارات الدوامية",
+      "filter": {
+        "topic": "transformer_construction"
+      },
+      "hits_returned": 3,
+      "top_score": 0.8062,
+      "top_source": "Lessons In Electric Circuits, Volume II – AC | TRANSFORMERS | p.283-283",
+      "top_classification": "topic=transformer_construction, subtopic=transformer_core, type=technical_specification",
+      "snippet": "[TRANSFORMERS > Practical considerations > Energy losses]  **Table 9.2: Transformer core and wire sizing for example cores** | VA | Flux | Core | Core | Current | Current | Turns wire | A |  | | --- | --- | --- | --- | --- | --- | --- | --- | --- | | 24 | 13,5..."
+    },
+    {
+      "test_name": "Core Losses & Hysteresis/Eddy Currents (English)",
+      "query": "transformer core losses hysteresis Steinmetz and eddy current loss mechanisms",
+      "filter": {
+        "topic": "transformer_losses_and_efficiency"
+      },
+      "hits_returned": 3,
+      "top_score": 0.9068,
+      "top_source": "Transformer Engineering: Design, Technology, and Diagnostics (2nd Edition) | 2. Magnetic Characteristics | p.67-67",
+      "top_classification": "topic=transformer_losses_and_efficiency, subtopic=core_losses, type=theoretical_explanation",
+      "snippet": "[2. Magnetic Characteristics > 2.2 Hysteresis, Eddy, and Anomalous Losses > 2.2.2 Inclusion of anomalous loss]  2.2.2 Inclusion of anomalous loss As discussed earlier, the core loss in transformers is usually classified into two components, viz. the eddy loss ..."
+    },
+    {
+      "test_name": "Equivalent Circuit & Short-Circuit Impedance (Arabic)",
+      "query": "الدائرة المكافئة للمحول الكهربائي وممانعة التسرب واختبار الدائرة المفتوحة والمغلقة",
+      "filter": null,
+      "hits_returned": 3,
+      "top_score": 0.8103,
+      "top_source": "Transformer Engineering: Design, Technology, and Diagnostics (2nd Edition) | 12. Electromagnetic Fields in Transformers: Theory and Computations | p.546-547",
+      "top_classification": "topic=electromagnetic_principles, subtopic=faradays_law_and_induction, type=mathematical_equation",
+      "snippet": "[12. Electromagnetic Fields in Transformers: Theory and Computations > 12.4 Finite Element Method]  Ae  A1e , leading to N1e =1, N 2e = 0 and N3e = 0 ). Thus, as in the 1-D case, for  the nodes, Nie  G ij , where G ij = 1 when i  j  j and G ij = 0 when i z j ...."
+    },
+    {
+      "test_name": "Cooling & Oil-Paper Insulation (English + Filtered)",
+      "query": "transformer oil-barrier insulation pressboard cooling ONAN ONAF hot-spot temperature",
+      "filter": {
+        "topic": "transformer_insulation_and_cooling"
+      },
+      "hits_returned": 3,
+      "top_score": 0.8756,
+      "top_source": "Transformer Engineering: Design, Technology, and Diagnostics (2nd Edition) | 9. Cooling Systems | p.420-420",
+      "top_classification": "topic=transformer_insulation_and_cooling, subtopic=cooling_and_thermal, type=technical_specification",
+      "snippet": "[9. Cooling Systems > 9.2 Cooling Arrangements > 9.2.2 ONAF/FA cooling]  required to cool the oil. This type of cooling is called the ONAF (oil natural and air forced) or FA type of cooling. If there is a particular case in which either ONAN or mixed ONAN/ONAF..."
+    }
+  ]
+}

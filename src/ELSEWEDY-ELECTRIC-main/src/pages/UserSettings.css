@@ -87,6 +87,42 @@
   gap: 22px;
 }
 
+.settings-section-stage {
+  display: grid;
+  gap: 22px;
+  animation: settingsSectionIn 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes settingsSectionIn {
+  0% {
+    opacity: 0;
+    transform: perspective(1000px) translate3d(16px, 8px, -24px) rotateY(-3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1000px) translate3d(0, 0, 0) rotateY(0);
+  }
+}
+
+.settings-menu-card nav button {
+  position: relative;
+  overflow: hidden;
+  transition:
+    background 200ms ease,
+    color 200ms ease,
+    transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 200ms ease;
+}
+
+.settings-menu-card nav button:hover {
+  transform: translateX(3px);
+}
+
+.settings-menu-card nav button.is-active {
+  box-shadow: 0 8px 18px rgba(227, 38, 44, 0.18);
+  transform: translateX(2px);
+}
+
 .settings-card {
   min-width: 0;
   padding: 24px;

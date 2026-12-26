@@ -1,192 +1,141 @@
-# Extract Information — SWEDEC AI / VoltSpec
+# Elsewedy Electric — AI Transformer Intelligence (VoltSpec)
 
-An AI-powered platform for **transformer engineering**. It has two parts:
-
-| Part | Technology | Folder | Runs on |
-|------|------------|--------|---------|
-| **Backend API** | Python, FastAPI, SQLite, LangChain | `src/` | http://127.0.0.1:8000 |
-| **Frontend website** | React, Vite, Three.js (3D) | `src/ELSEWEDY-ELECTRIC-main/` | http://localhost:5173 |
-
-You need to run **both** parts at the same time (in two terminal windows).
+An end-to-end **Multi-Agent AI & 3D CAD Engineering Platform** that automates electrical transformer specification, Bill of Materials (BOM) estimation, and parametric 3D CAD generation — turning a factory owner's plain everyday description into a reviewed Technical Brief, BOM, and interactive colored 3D B-Rep transformer model.
 
 ---
 
-## 1. What you need first
+## Demo Video (Full Walkthrough — 1080p, Arabic Voiceover & Subtitles)
 
-Install these programs before you start:
+[![Watch Full 1080p Demo Video](docs/demo_preview.gif)](https://github.com/AhmedTarekOfficial/Extract_information/releases/download/v1.0.0/demo_elsewedy_ai_full_ar.mp4)
+
+> **[▶ Watch / Download Full 6-Minute 1080p Demo Video (`demo_elsewedy_ai_full_ar.mp4`)](https://github.com/AhmedTarekOfficial/Extract_information/releases/download/v1.0.0/demo_elsewedy_ai_full_ar.mp4)**  
+> Includes enhanced studio Arabic voiceover, real-time word-highlighted Arabic subtitles, live multi-turn AI Assistant, MCP Multi-Agent architecture, Engineer Technical Brief & BOM, and interactive **Zoo MCP Colored 3D CAD** (`Disassemble`, Blue Hover Part Inspector with `mm` dimensions, and `.STEP / .GLB / .KCL` exports).
+
+![Platform Highlights — 6 Scenes](docs/demo_showcase.jpg)
+
+---
+
+## Core Architecture & Features
+
+| Layer | Technology | Location |
+|-------|------------|----------|
+| **Backend API** | Python 3.12, FastAPI, SQLite (WAL), LangGraph | `src/` |
+| **Multi-Agent Orchestrator** | BI Supervisor + 5 ReAct Sub-Workers, Groq ↔ Gemini Failover | `src/agentic_system/multi_agent/` |
+| **Unified MCP Server + 3D CAD** | Official `mcp 2.x` + `zoo-mcp` (KCL → Colored `.GLB` / `.STEP`) | `src/agentic_system/mcp_server/` |
+| **Multilingual RAG Knowledge Base** | ChromaDB (`fundamentals`), `intfloat/multilingual-e5-base` | `src/agentic_system/knowledge/Retrival/` |
+| **Frontend Workspace** | React, Vite, Three.js (`GLTFLoader`, `OrbitControls`, `Raycaster`), KaTeX | `ELSEWEDY-ELECTRIC/` |
+
+### Highlights
+- **Strict Role-Isolated Workspaces:** Separate authenticated layouts for **Clients** (`/user-dashboard`, `/user/projects`, `/user/projects/new`, `/user/ai-assistant`) and **Engineers** (`/engineer/requests`, `/engineer/requests/:id`) backed by SQLite JWT auth.
+- **BI Supervisor & ReAct Sub-Workers over MCP:**
+  - `requirements_analyst`, `knowledge_engineer` (ChromaDB RAG), `standards_researcher` (Tavily live search), `calculation_engineer` (deterministic Python transformer calculator), and `cad_design_engineer` (Zoo MCP).
+  - Speaks to non-technical clients in warm everyday language (with analogies and authentic KaTeX math rendering when asked), while syncing a complete 5-section **Read-Only 3D Technical Brief** directly to the Engineer Workbench.
+- **Input, Tool & Output Guardrails:** Prompt-injection detection (deterministic rules + Groq Prompt Guard), high-voltage safety gate, secret/PII redaction, indirect tool-output sanitization, and non-technical client jargon auditing.
+- **Persistent SQLite Memory & Rolling Context Summarization:** Remembers project facts cleanly across long multi-turn conversations (`db/agent_memory.db`).
+- **Engineer Workbench & Interactive Colored 3D CAD:**
+  - **AI-Managed Read-Only Technical Brief:** Engineers instruct the adjacent AI Agent to revise specs — the Agent updates the Technical Brief and BOM automatically in SQLite.
+  - **BOM Materials:** IEC 60076 / 60076-11 component weights & specs with category filters and CSV export.
+  - **Approve Brief → Automatic Zoo MCP 3D CAD:** Approving a brief triggers parametric colored KCL compilation (`.GLB`, `.STEP`, `.KCL`) with an interactive Three.js viewer supporting **Disassemble / Reassemble**, **Explode Slider**, **Blue Hover/Click Part Highlight (`EdgesGeometry`)**, and real **Component Inspector HUD** (`mm`).
+
+---
+
+## 1. Prerequisites
 
 | Program | Version | Download |
 |---------|---------|----------|
-| **Python** | 3.12 or newer | https://www.python.org/downloads/ |
-| **Node.js** | 20 or newer (includes `npm`) | https://nodejs.org/ |
-| **Git** | any | https://git-scm.com/downloads |
-
-> **Windows users:** when you install Python, tick the box **"Add Python to PATH"**.
-
-Check that everything is installed. Open a terminal and type:
-
-```bash
-python --version     # on Linux you may need: python3 --version
-node --version
-npm --version
-git --version
-```
+| **Python** | 3.12+ | https://www.python.org/downloads/ |
+| **Node.js** | 20+ (includes `npm`) | https://nodejs.org/ |
+| **Git** | Any | https://git-scm.com/downloads |
 
 ---
 
-## 2. Download the project
+## 2. Clone & Configure Environment
 
 ```bash
 git clone https://github.com/AhmedTarekOfficial/Extract_information.git
 cd Extract_information
+cp .env.example .env
 ```
+
+Fill in your API keys inside `.env` (never commit `.env`):
+- `GROQ_API_KEY` and/or `GEMINI_API_KEY` (Multi-LLM fallback chain)
+- `TAVILY_API_KEY` (Live IEC/grid research)
+- `ZOO_API_KEY` (Zoo MCP 3D CAD engine)
 
 ---
 
-## 3. Run the Backend (API)
+## 3. Run the Backend (Terminal 1)
 
-Do this in **Terminal 1**, inside the project folder.
-
-### On Linux / macOS
-
+### Linux / macOS
 ```bash
-# 1. Create a virtual environment (only the first time)
 python3 -m venv venv
-
-# 2. Turn it on
 source venv/bin/activate
-
-# 3. Install the Python packages (only the first time)
 pip install -r requirements.txt
-
-# 4. Create the database (only the first time)
 python db/init_db.py
-
-# 5. Start the API
 uvicorn src.main:app --reload
 ```
 
-### On Windows (PowerShell or Command Prompt)
-
+### Windows (PowerShell)
 ```powershell
-# 1. Create a virtual environment (only the first time)
 python -m venv venv
-
-# 2. Turn it on
-#    PowerShell:
 venv\Scripts\Activate.ps1
-#    Command Prompt (cmd):
-venv\Scripts\activate.bat
-
-# 3. Install the Python packages (only the first time)
 pip install -r requirements.txt
-
-# 4. Create the database (only the first time)
 python db\init_db.py
-
-# 5. Start the API
 uvicorn src.main:app --reload
 ```
 
-> **PowerShell error "running scripts is disabled"?** Run this once, then try step 2 again:
-> `Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned`
-
-When it works you will see `Uvicorn running on http://127.0.0.1:8000`.
-
-- API health check: http://127.0.0.1:8000
-- Interactive API docs: http://127.0.0.1:8000/docs
-
-**Keep this terminal open.**
+Backend runs on **http://127.0.0.1:8000** (Swagger Docs: http://127.0.0.1:8000/docs).
 
 ---
 
-## 4. Run the Frontend (website)
-
-Open a **new terminal (Terminal 2)**. The commands are the **same on Windows and Linux**:
+## 4. Run the Frontend (Terminal 2)
 
 ```bash
-cd src/ELSEWEDY-ELECTRIC-main
-
-# Install packages (only the first time)
+cd ELSEWEDY-ELECTRIC
 npm install
-
-# Start the website
 npm run dev
 ```
 
-Now open **http://localhost:5173** in your browser.
-
-> On Windows you can also write the path with a backslash: `cd src\ELSEWEDY-ELECTRIC-main`
+Frontend runs on **http://localhost:5173**.
 
 ---
 
-## 5. Daily use (after the first setup)
+## 5. Rebuild the RAG Knowledge Base (Optional)
 
-You only need these steps every time:
+Place your transformer engineering PDFs inside `src/agentic_system/knowledge/books/`, then run:
 
-| | Linux / macOS | Windows |
-|---|---|---|
-| **Terminal 1** (backend) | `source venv/bin/activate`<br>`uvicorn src.main:app --reload` | `venv\Scripts\activate`<br>`uvicorn src.main:app --reload` |
-| **Terminal 2** (frontend) | `cd src/ELSEWEDY-ELECTRIC-main`<br>`npm run dev` | `cd src\ELSEWEDY-ELECTRIC-main`<br>`npm run dev` |
-
-To stop a server press **Ctrl + C** in its terminal.
-
----
-
-## 6. Try it out
-
-1. Open http://localhost:5173
-2. Click **Sign Up** and create an account.
-   The password needs **8+ characters, one uppercase letter, one lowercase letter and one number** (example: `Password123`).
-3. Sign in and explore the 3D dashboard.
-
----
-
-## 7. Project structure
-
+```bash
+python -m src.agentic_system.knowledge.Retrival.pipeline
 ```
+
+This extracts chapters/sections, preserves equations & tables, embeds chunks with `intfloat/multilingual-e5-base`, and populates the local ChromaDB `fundamentals` collection.
+
+---
+
+## 6. Project Structure
+
+```text
 Extract_information/
 ├── db/
-│   ├── schema.sql            # Database tables
-│   ├── init_db.py            # Creates db/voltspec.db (works on Windows & Linux)
-│   └── db.sh                 # Optional: Docker-based SQLite helper (Linux)
+│   ├── schema.sql                       # SQLite schema
+│   ├── init_db.py                       # Database initializer
+│   └── cad_models/                      # Saved Zoo MCP .glb / .step / .kcl outputs
+├── docs/
+│   ├── demo_preview.gif                 # Inline README demo highlight GIF
+│   └── demo_showcase.jpg                # 6-scene visual platform overview
+├── ELSEWEDY-ELECTRIC/                   # Active React + Vite + Three.js frontend
+│   └── src/
+│       ├── pages/                       # Client & Engineer pages
+│       └── components/                  # Dashboard, 3D Donut, Engineer & CAD Viewer
 ├── src/
-│   ├── main.py               # FastAPI app entry point
-│   ├── database.py           # SQLite connection helper
-│   ├── routes/               # API endpoints (auth, clients, users, files...)
-│   ├── agentic_system/
-│   │   └── knowledge/
-│   │       ├── chunking.py   # Splits books into 400-token chunks (60 overlap)
-│   │       └── books/        # Put your PDF / TXT books here (not in Git)
-│   └── ELSEWEDY-ELECTRIC-main/   # React + Vite + Three.js frontend
-└── requirements.txt          # Python packages
+│   ├── main.py                          # FastAPI entrypoint
+│   ├── database.py                      # SQLite WAL helper
+│   ├── auth_deps.py                     # JWT Bearer auth dependencies
+│   ├── routes/                          # Auth, Workspace (BOM/CAD/Brief), Multi-Agent
+│   └── agentic_system/
+│       ├── multi_agent/                 # BI Supervisor, ReAct Workers, Guardrails, Memory
+│       ├── mcp_server/                  # Unified MCP server + Zoo MCP CAD client
+│       └── knowledge/Retrival/          # Modular RAG ingestion & ChromaDB store
+├── .env.example                         # Environment variable template
+└── requirements.txt                     # Python dependencies
 ```
-
----
-
-## 8. Book chunking (optional)
-
-Put a book (`.pdf`, `.txt` or `.md`) inside `src/agentic_system/knowledge/books/`, then (with the virtual environment turned on):
-
-```python
-from src.agentic_system.knowledge.chunking import chunk_book_file
-
-chunks = chunk_book_file("src/agentic_system/knowledge/books/my_book.pdf")
-print(len(chunks), "chunks")
-```
-
-Quick test: `python src/agentic_system/knowledge/chunking.py`
-
----
-
-## 9. Common problems
-
-| Problem | Fix |
-|---------|-----|
-| `python: command not found` (Linux) | Use `python3` instead of `python`. |
-| `'python' is not recognized` (Windows) | Reinstall Python and tick **"Add Python to PATH"**. |
-| `uvicorn: command not found` | Turn on the virtual environment first (step 3.2). |
-| `sqlite3.OperationalError: no such table` | Create the database: `python db/init_db.py` |
-| Website says **"Can't reach the server"** | The backend is not running. Start it in Terminal 1. |
-| Port 8000 or 5173 is already in use | Close the other program that is using the port, then start the server again. |
-| `npm install` fails | Make sure Node.js is version 20+ (`node --version`). |

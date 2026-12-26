@@ -1,0 +1,450 @@
+.company-signup-page {
+  background: #f3f4f6;
+}
+
+.company-form-panel {
+  align-items: flex-start;
+  padding: 48px;
+  background: #f3f4f6;
+}
+
+.company-signup-page .company-form-card {
+  width: 100%;
+  max-width: 530px;
+  margin: 0 auto;
+  padding: 46px 44px 42px;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 18px 45px rgb(29 48 72 / 7%);
+}
+
+.company-eyebrow {
+  margin-bottom: 12px;
+  color: #dc2626;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  line-height: 18px;
+  text-align: center;
+}
+
+.company-form-title {
+  margin-top: 0;
+  color: #1b2b42;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+  line-height: 40px;
+  text-align: center;
+}
+
+.company-form-description {
+  margin-top: 12px;
+  color: #6b7280;
+  font-size: 14px;
+  line-height: 22px;
+  text-align: center;
+}
+
+.company-form-section {
+  margin-top: 32px;
+}
+
+.company-form-section > h3 {
+  color: #1b2b42;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 22px;
+}
+
+.company-field-grid {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 18px;
+  margin-top: 16px;
+}
+
+.company-field,
+.company-field-grid .auth-field {
+  display: grid;
+  min-width: 0;
+  gap: 8px;
+}
+
+.company-field-full {
+  grid-column: 1 / -1;
+}
+
+.company-field > label,
+.company-field-grid .auth-field > label {
+  color: #374151;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 19px;
+}
+
+.company-optional {
+  color: #9ca3af;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.company-field > input,
+.company-field select,
+.company-field-grid .auth-field input {
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  padding: 0 13px;
+  border: 1px solid #d7dce3;
+  border-radius: 8px;
+  outline: none;
+  background: #ffffff;
+  color: #243447;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.company-field > input::placeholder,
+.company-field select,
+.company-field-grid .auth-field input::placeholder {
+  color: #9ca3af;
+}
+
+.company-field > input:focus,
+.company-field select:focus,
+.company-field-grid .auth-field input:focus {
+  border-color: #e3262c;
+  box-shadow: 0 0 0 3px rgb(227 38 44 / 9%);
+}
+
+.company-field.has-error > input,
+.company-field.has-error select,
+.company-field-grid .auth-field.has-error input {
+  border-color: #dc2626;
+  background: #fffafa;
+}
+
+.company-select-wrapper {
+  position: relative;
+  min-width: 0;
+}
+
+.company-select-wrapper select,
+.company-select-wrapper input {
+  width: 100%;
+  height: 48px;
+  padding: 0 40px 0 13px;
+  border: 1px solid #d7dce3;
+  border-radius: 8px;
+  outline: none;
+  background: #ffffff;
+  color: #243447;
+  font-family: inherit;
+  font-size: 14px;
+  appearance: none;
+}
+
+.company-select-wrapper select {
+  color: #6b7280;
+}
+
+.company-select-wrapper select:valid,
+.company-select-wrapper input:focus {
+  color: #243447;
+}
+
+.company-select-wrapper input::placeholder {
+  color: #9ca3af;
+}
+
+.company-select-wrapper select:focus,
+.company-select-wrapper input:focus {
+  border-color: #e3262c;
+  box-shadow: 0 0 0 3px rgb(227 38 44 / 9%);
+}
+
+.company-select-wrapper > svg {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  width: 18px;
+  height: 18px;
+  transform: translateY(-50%);
+  color: #6b7280;
+  pointer-events: none;
+}
+
+.company-field-grid .password-input-wrapper input {
+  padding-right: 46px;
+}
+
+.company-field-grid .password-toggle {
+  right: 4px;
+  width: 36px;
+  height: 36px;
+}
+
+.company-field-error,
+.company-field-grid .auth-field-error {
+  color: #c4322a;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.company-password-hint {
+  margin-top: 12px;
+  color: #8a94a3;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.company-terms-wrapper {
+  margin-top: 22px;
+}
+
+.company-terms {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: #6b7280;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.company-terms input {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+  margin: 1px 0 0;
+  accent-color: #e3262c;
+}
+
+.company-terms input:focus-visible {
+  outline: 3px solid rgb(227 38 44 / 20%);
+  outline-offset: 3px;
+}
+
+.company-legal-link {
+  color: #dc2626;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.company-submit {
+  width: 100%;
+  height: 50px;
+  margin-top: 24px;
+  border: 1px solid #e3262c;
+  border-radius: 8px;
+  background: #e3262c;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 160ms ease;
+}
+
+.company-submit:hover {
+  background: #c91f25;
+}
+
+.company-submit:focus-visible,
+.company-signin-link a:focus-visible,
+.login-brand:focus-visible {
+  outline: 3px solid rgb(227 38 44 / 22%);
+  outline-offset: 3px;
+}
+
+.company-signin-link {
+  margin-top: 20px;
+  color: #6b7280;
+  font-size: 13px;
+  line-height: 20px;
+  text-align: center;
+}
+
+.company-signin-link a {
+  color: #dc2626;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.company-signin-link a:hover {
+  text-decoration: underline;
+}
+
+@media (min-width: 861px) {
+  .company-signup-page .login-visual-panel {
+    padding: 48px;
+  }
+
+  .company-signup-page .login-brand-mark {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+  }
+
+  .company-signup-page .login-brand-mark svg {
+    width: 27px;
+    height: 27px;
+  }
+
+  .company-signup-page .login-brand-name {
+    font-size: 32px;
+  }
+
+  .company-signup-page .login-brand-tagline {
+    margin-top: 20px;
+    font-size: 20px;
+    line-height: 24px;
+  }
+
+  .company-signup-page .login-visual-content {
+    margin-top: 62px;
+  }
+
+  .company-signup-page .login-visual-content h1 {
+    font-size: 56px;
+    line-height: 1.1;
+  }
+
+  .company-signup-page .login-visual-description {
+    margin-top: 28px;
+    font-size: 20px;
+    line-height: 30px;
+  }
+
+  .company-signup-page .login-transformer {
+    width: 520px;
+    height: 350px;
+    margin-top: 72px;
+    border-radius: 20px;
+    aspect-ratio: auto;
+  }
+
+  .company-signup-page .login-capabilities {
+    margin-top: 64px;
+  }
+
+  .company-signup-page .login-capabilities > h2 {
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .company-signup-page .login-capability-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .company-signup-page .login-capability-card {
+    height: 48px;
+    gap: 12px;
+    padding: 9px 16px;
+    border-radius: 10px;
+  }
+
+  .company-signup-page .login-capability-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+  }
+
+  .company-signup-page .login-capability-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .company-signup-page .login-capability-card h3 {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 20px;
+  }
+}
+
+@media (min-width: 861px) and (max-width: 1200px) {
+  .company-signup-page .login-visual-panel {
+    padding: 36px;
+  }
+
+  .company-signup-page .login-visual-content h1 {
+    font-size: 48px;
+  }
+
+  .company-signup-page .login-visual-description {
+    font-size: 18px;
+    line-height: 28px;
+  }
+
+  .company-signup-page .login-transformer {
+    width: 440px;
+    height: 300px;
+  }
+
+  .company-form-panel {
+    padding: 32px;
+  }
+
+  .company-signup-page .company-form-card {
+    padding: 36px 34px 34px;
+  }
+}
+
+@media (max-width: 860px) {
+  .company-form-panel {
+    align-items: center;
+    padding: 28px 20px 40px;
+  }
+
+  .company-signup-page .company-form-card {
+    max-width: 530px;
+  }
+
+  .company-signup-page .login-transformer {
+    height: 300px;
+  }
+}
+
+@media (max-width: 600px) {
+  .company-field-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .company-field-full {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 540px) {
+  .company-form-panel {
+    padding: 20px 12px 32px;
+  }
+
+  .company-signup-page .company-form-card {
+    padding: 32px 24px 30px;
+    border-radius: 16px;
+  }
+
+  .company-form-title {
+    font-size: 29px;
+    line-height: 36px;
+  }
+
+  .company-form-description {
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  .company-signup-page .login-transformer {
+    height: 240px;
+  }
+}
